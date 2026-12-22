@@ -4,6 +4,13 @@ All notable changes to the HashCode product website repository are documented he
 
 ## [Unreleased]
 
+### Phases 05–06 — Polish & QA Verification (2026-12-22)
+- Added `Escape` key handler to close mobile navigation menu (`components/layout/navbar.tsx`).
+- Added WAI-ARIA arrow / `Home` / `End` keyboard navigation and roving `tabIndex` to `OperatingModesSection` tabs (`components/sections/operating-modes.tsx`).
+- Added `aria-live="polite"` to `TerminalDemo` output container (`components/sections/terminal-demo.tsx`).
+- Added `app/robots.ts` and env-gated `app/sitemap.ts` (emits entries only when `NEXT_PUBLIC_SITE_URL` is configured).
+- Verified `npx tsc --noEmit` (0), `npm run lint` (0), `npm run build` (0), placeholder scan (0 hits), and HTTP `200` across all 8 routes/assets.
+
 ### Phases 02–04 — Foundation, Homepage & Supporting Routes (2026-12-22)
 - Installed `lucide-react` and added inline `GitHubIcon` (`components/ui/icons.tsx`).
 - Renamed `package.json` from `hashcode-portfolio` to `hashcode-web`.

@@ -1,15 +1,22 @@
 # HashCode Website — Testing & Verification Log
 
-## Latest Run (2026-12-22 — Phases 02–04 Build Verification)
+## Latest Run (2026-12-22 — Phases 05–06 QA Pass)
 
-| Check | Command / Tool | Status | Result | Notes |
-|---|---|---|---|---|
-| TypeScript check | `npx tsc --noEmit` | **PASS** | Exit code `0` | Fixed `lucide-react` v1 removed `Github` export via inline `components/ui/icons.tsx` |
-| ESLint | `npm run lint` | **PASS** | Exit code `0` | Zero errors or warnings |
-| Production build | `npm run build` (network enabled for Google Fonts) | **PASS** | Exit code `0` | Compiled in 3.4s; all 7 routes prerendered statically (`/`, `/_not-found`, `/docs`, `/features`, `/getting-started`, `/how-it-works`) |
-| Live browser & responsive audit | Not yet executed | Pending (Phases 05–06) | — | Run `npm run dev` / `npm run start` and inspect 320px, 768px, 1024px, 1440px |
-| Accessibility & link audit | Not yet executed | Pending (Phase 06) | — | Verify keyboard nav, contrast, focus rings, external links |
+| Check | Command / Tool | Status | Result |
+|---|---|---|---|
+| TypeScript check | `npx tsc --noEmit` | **PASS** | Exit code `0` |
+| ESLint | `npm run lint` | **PASS** | Exit code `0` |
+| Production build | `npm run build` | **PASS** | Exit code `0` — 9 static routes prerendered |
+| HTTP route probe | `node next start -p 3123` + `Invoke-WebRequest` | **PASS** | All 8 endpoints returned `200 OK` |
+| Placeholder/stale-name scan | `Select-String` across `app/`, `components/`, `lib/` | **PASS** | `0` matches for `YOUR-DOMAIN`, `hashcode.invalid`, `hashcode-portfolio` |
+| Manual visual viewport check | Browser at 320 / 768 / 1024 / 1440px | **Pending** | Not claimed visually verified — open locally with `npm run dev` |
 
-## Issues Found & Fixed
-1. `lucide-react` v1.x does not export `Github`. Replaced with clean inline SVG `GitHubIcon` in `components/ui/icons.tsx`.
-2. Inside the offline sandbox, `next/font/google` could not reach `fonts.googleapis.com`; running `npm run build` with network access resolved it cleanly.
+## HTTP Probe Output
+- `/` → `200` (132,592 bytes)
+- `/features` → `200` (59,237 bytes)
+- `/how-it-works` → `200` (42,577 bytes)
+- `/getting-started` → `200` (46,499 bytes)
+- `/docs` → `200` (37,160 bytes)
+- `/robots.txt` → `200` (24 bytes)
+- `/sitemap.xml` → `200` (110 bytes)
+- `/brand/hashcode-logo.svg` → `200` (1,761 bytes)

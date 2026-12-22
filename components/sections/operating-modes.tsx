@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState, type KeyboardEvent } from "react";
 import { Check, Shield, Terminal } from "lucide-react";
 import { SectionHeader } from "@/components/ui/section-header";
 import { Badge } from "@/components/ui/badge";
@@ -9,8 +9,31 @@ import { cn } from "@/lib/utils";
 
 export function OperatingModesSection() {
   const [activeId, setActiveId] = useState<(typeof OPERATING_MODES)[number]["id"]>("build");
+  const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
   const activeMode =
     OPERATING_MODES.find((mode) => mode.id === activeId) ?? OPERATING_MODES[0];
+
+  function handleKeyDown(event: KeyboardEvent<HTMLButtonElement>, index: number) {
+    const count = OPERATING_MODES.length;
+    let nextIndex = index;
+
+    if (event.key === "ArrowRight") {
+      nextIndex = (index + 1) % count;
+    } else if (event.key === "ArrowLeft") {
+      nextIndex = (index - 1 + count) % count;
+    } else if (event.key === "Home") {
+      nextIndex = 0;
+    } else if (event.key === "End") {
+      nextIndex = count - 1;
+    } else {
+      return;
+    }
+
+    event.preventDefault();
+    const nextMode = OPERATING_MODES[nextIndex];
+    setActiveId(nextMode.id);
+    tabRefs.current[nextIndex]?.focus();
+  }
 
   return (
     <section
@@ -29,17 +52,22 @@ export function OperatingModesSection() {
           aria-label="HashCode operating modes"
           className="mt-10 grid grid-cols-2 gap-2 sm:inline-flex sm:rounded-lg sm:border sm:border-border-subtle sm:bg-surface sm:p-1"
         >
-          {OPERATING_MODES.map((mode) => {
+          {OPERATING_MODES.map((mode, index) => {
             const selected = mode.id === activeMode.id;
             return (
               <button
                 key={mode.id}
+                ref={(el) => {
+                  tabRefs.current[index] = el;
+                }}
                 type="button"
                 role="tab"
                 id={`tab-${mode.id}`}
                 aria-selected={selected}
                 aria-controls={`panel-${mode.id}`}
+                tabIndex={selected ? 0 : -1}
                 onClick={() => setActiveId(mode.id)}
+                onKeyDown={(event) => handleKeyDown(event, index)}
                 className={cn(
                   "rounded-md px-4 py-2 font-mono text-xs font-medium transition-colors cursor-pointer border sm:border-transparent",
                   selected

@@ -149,7 +149,10 @@ export function TerminalDemo() {
           </div>
 
           {/* Terminal output */}
-          <div className="min-h-[340px] sm:min-h-[360px] p-4 sm:p-6 font-mono text-[12px] sm:text-[13px] leading-relaxed overflow-x-auto">
+          <div
+            aria-live="polite"
+            className="min-h-[340px] sm:min-h-[360px] p-4 sm:p-6 font-mono text-[12px] sm:text-[13px] leading-relaxed overflow-x-auto"
+          >
             <div className="flex flex-col gap-3">
               {TERMINAL_DEMO_STEPS.slice(0, visibleCount).map((line) => (
                 <div

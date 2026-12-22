@@ -42,6 +42,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${geistSans.variable} ${jetbrainsMono.variable} h-full antialiased`}
     >
+      <head>
+        <meta name="apple-mobile-web-app-title" content="HashCode" />
+      </head>
       <body className="min-h-full flex flex-col bg-canvas text-ink">
         <a
           href="#main-content"
