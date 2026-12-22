@@ -2,6 +2,7 @@ import type { NavItem } from "@/types";
 import { SITE } from "./constants";
 
 export const PRIMARY_NAV: NavItem[] = [
+  { label: "Home", href: "/" },
   { label: "Features", href: "/features" },
   { label: "How It Works", href: "/how-it-works" },
   { label: "Docs", href: "/docs" },

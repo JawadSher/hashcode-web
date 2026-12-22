@@ -25,90 +25,29 @@ export function Navbar() {
   }, [open]);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-border-subtle bg-canvas/90 backdrop-blur-md">
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8">
-        <Link
-          href="/"
-          onClick={() => setOpen(false)}
-          className="inline-flex items-center shrink-0 rounded-sm"
-          aria-label="HashCode home"
-        >
-          <Image
-            src="/brand/hashcode-logo.svg"
-            alt="HashCode"
-            width={118}
-            height={24}
-            priority
-            className="h-[22px] w-auto"
-          />
-        </Link>
+    <header className="sticky top-0 z-40 px-4 pt-3 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-6xl rounded-2xl border border-border-subtle/90 bg-canvas/80 shadow-[0_10px_30px_-18px_rgba(0,0,0,0.85)] backdrop-blur-md">
+        <div className="flex h-14 items-center justify-between px-4 sm:px-5">
+          <Link
+            href="/"
+            onClick={() => setOpen(false)}
+            className="inline-flex items-center shrink-0 rounded-sm transition-opacity hover:opacity-90"
+            aria-label="HashCode home"
+          >
+            <Image
+              src="/brand/hashcode-logo.svg"
+              alt="HashCode"
+              width={126}
+              height={26}
+              priority
+              className="h-[22px] w-auto"
+            />
+          </Link>
 
-        <nav
-          aria-label="Primary navigation"
-          className="hidden md:flex items-center gap-1"
-        >
-          {PRIMARY_NAV.map((item) => {
-            const active = !item.external && pathname === item.href;
-            if (item.external) {
-              return (
-                <a
-                  key={item.href}
-                  href={item.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 rounded-md px-3 py-1.5 text-sm text-ink-secondary transition-colors hover:bg-panel/60 hover:text-ink"
-                >
-                  {item.label}
-                  <ArrowUpRight className="h-3.5 w-3.5 text-ink-muted" aria-hidden="true" />
-                </a>
-              );
-            }
-            return (
-              <Link
-                key={item.href}
-                href={item.href}
-                className={cn(
-                  "rounded-md px-3 py-1.5 text-sm transition-colors",
-                  active
-                    ? "bg-panel text-ink font-medium"
-                    : "text-ink-secondary hover:bg-panel/60 hover:text-ink"
-                )}
-              >
-                {item.label}
-              </Link>
-            );
-          })}
-        </nav>
-
-        <div className="hidden md:flex items-center gap-2">
-          <ButtonLink href="/getting-started" size="sm">
-            Get Started
-          </ButtonLink>
-        </div>
-
-        <button
-          type="button"
-          onClick={() => setOpen((prev) => !prev)}
-          aria-expanded={open}
-          aria-controls="mobile-nav"
-          aria-label={open ? "Close navigation menu" : "Open navigation menu"}
-          className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-border-subtle bg-panel text-ink md:hidden cursor-pointer"
-        >
-          {open ? (
-            <X className="h-4 w-4" aria-hidden="true" />
-          ) : (
-            <Menu className="h-4 w-4" aria-hidden="true" />
-          )}
-        </button>
-      </div>
-
-      {open ? (
-        <nav
-          id="mobile-nav"
-          aria-label="Mobile navigation"
-          className="border-t border-border-subtle bg-surface px-4 py-4 md:hidden"
-        >
-          <div className="flex flex-col gap-1">
+          <nav
+            aria-label="Primary navigation"
+            className="hidden md:flex items-center gap-1 rounded-full border border-border-subtle/80 bg-surface/80 p-1"
+          >
             {PRIMARY_NAV.map((item) => {
               const active = !item.external && pathname === item.href;
               if (item.external) {
@@ -118,11 +57,10 @@ export function Navbar() {
                     href={item.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    onClick={() => setOpen(false)}
-                    className="flex items-center justify-between rounded-md px-3 py-2.5 text-sm text-ink-secondary hover:bg-panel hover:text-ink"
+                    className="inline-flex items-center gap-1 rounded-full px-3.5 py-1.5 text-sm text-ink-secondary transition-colors hover:bg-panel/80 hover:text-ink"
                   >
-                    <span>{item.label}</span>
-                    <ArrowUpRight className="h-4 w-4 text-ink-muted" aria-hidden="true" />
+                    {item.label}
+                    <ArrowUpRight className="h-3.5 w-3.5 text-ink-muted" aria-hidden="true" />
                   </a>
                 );
               }
@@ -130,30 +68,106 @@ export function Navbar() {
                 <Link
                   key={item.href}
                   href={item.href}
-                  onClick={() => setOpen(false)}
                   className={cn(
-                    "rounded-md px-3 py-2.5 text-sm transition-colors",
+                    "inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-sm transition-all duration-150",
                     active
-                      ? "bg-panel text-ink font-medium"
-                      : "text-ink-secondary hover:bg-panel hover:text-ink"
+                      ? "bg-panel text-ink font-medium border border-border-strong/80 shadow-sm"
+                      : "border border-transparent text-ink-secondary hover:bg-panel/60 hover:text-ink"
                   )}
                 >
+                  {active ? (
+                    <span
+                      className="h-1.5 w-1.5 rounded-full bg-accent"
+                      aria-hidden="true"
+                    />
+                  ) : null}
                   {item.label}
                 </Link>
               );
             })}
-            <div className="mt-3 pt-3 border-t border-border-subtle">
-              <ButtonLink
-                href="/getting-started"
-                className="w-full"
-                onClick={() => setOpen(false)}
-              >
-                Get Started
-              </ButtonLink>
-            </div>
+          </nav>
+
+          <div className="hidden md:flex items-center gap-2">
+            <ButtonLink href="/getting-started" size="sm" className="rounded-full px-4">
+              Get Started
+            </ButtonLink>
           </div>
-        </nav>
-      ) : null}
+
+          <button
+            type="button"
+            onClick={() => setOpen((prev) => !prev)}
+            aria-expanded={open}
+            aria-controls="mobile-nav"
+            aria-label={open ? "Close navigation menu" : "Open navigation menu"}
+            className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-border-subtle bg-panel text-ink transition-colors hover:border-border-strong md:hidden cursor-pointer"
+          >
+            {open ? (
+              <X className="h-4 w-4" aria-hidden="true" />
+            ) : (
+              <Menu className="h-4 w-4" aria-hidden="true" />
+            )}
+          </button>
+        </div>
+
+        {open ? (
+          <nav
+            id="mobile-nav"
+            aria-label="Mobile navigation"
+            className="border-t border-border-subtle bg-surface/95 px-4 py-4 rounded-b-2xl md:hidden"
+          >
+            <div className="flex flex-col gap-1">
+              {PRIMARY_NAV.map((item) => {
+                const active = !item.external && pathname === item.href;
+                if (item.external) {
+                  return (
+                    <a
+                      key={item.href}
+                      href={item.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={() => setOpen(false)}
+                      className="flex items-center justify-between rounded-lg px-3 py-2.5 text-sm text-ink-secondary hover:bg-panel hover:text-ink"
+                    >
+                      <span>{item.label}</span>
+                      <ArrowUpRight className="h-4 w-4 text-ink-muted" aria-hidden="true" />
+                    </a>
+                  );
+                }
+                return (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    onClick={() => setOpen(false)}
+                    className={cn(
+                      "flex items-center gap-2 rounded-lg px-3 py-2.5 text-sm transition-colors",
+                      active
+                        ? "bg-panel text-ink font-medium border border-border-subtle"
+                        : "text-ink-secondary hover:bg-panel hover:text-ink"
+                    )}
+                  >
+                    {active ? (
+                      <span
+                        className="h-1.5 w-1.5 rounded-full bg-accent"
+                        aria-hidden="true"
+                      />
+                    ) : null}
+                    {item.label}
+                  </Link>
+                );
+              })}
+              <div className="mt-3 pt-3 border-t border-border-subtle">
+                <ButtonLink
+                  href="/getting-started"
+                  className="w-full rounded-lg"
+                  onClick={() => setOpen(false)}
+                >
+                  Get Started
+                </ButtonLink>
+              </div>
+            </div>
+          </nav>
+        ) : null}
+      </div>
     </header>
   );
 }

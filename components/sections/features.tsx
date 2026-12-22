@@ -42,7 +42,7 @@ export function FeaturesSection() {
             return (
               <article
                 key={feature.id}
-                className="flex flex-col gap-3 rounded-lg border border-border-subtle bg-surface p-5 transition-colors hover:border-border-strong hover:bg-panel/80"
+                className="card-lift flex flex-col gap-3 rounded-lg border border-border-subtle bg-surface/95 p-5"
               >
                 <div className="flex items-center justify-between gap-2">
                   <div className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-border-subtle bg-panel text-accent">

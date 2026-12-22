@@ -4,6 +4,17 @@ All notable changes to the HashCode product website repository are documented he
 
 ## [Unreleased]
 
+### UI Polish & Interactive Enhancements (2026-12-22)
+- Marked `P06-T03` completed (verified by user).
+- Added site-wide subtle 2D hairline grid background (`app/globals.css`).
+- Added ambient cursor spotlight glow (`components/ui/cursor-spotlight.tsx`) illuminating the grid via CSS custom properties (zero React re-renders, disabled on touch & reduced motion).
+- Added middleweight GPU-accelerated CSS 3D tilt + glare panel (`components/ui/tilt-panel.tsx`) applied to `TerminalDemo` and `SafetySection` permission card (zero Three.js/WebGL overhead).
+- Added custom dark scrollbar color theme (Firefox `scrollbar-color` + WebKit `::-webkit-scrollbar` with `#568BFF` hover).
+- Upgraded `Navbar` to a floating pill sticky header with active accent dot and added **Home** (`/`) link (`lib/navigation.ts`, `components/layout/navbar.tsx`).
+- Increased Footer `#hashcode` logo size from `h-6` to `h-10 sm:h-11` (`components/layout/footer.tsx`).
+- Converted `TerminalDemo` to auto-start in a continuous looping running state with Pause/Resume, Replay, blinking caret, and `running` badge (`components/sections/terminal-demo.tsx`).
+- Added staggered hero rise animations and tactile `.card-lift` hover glow on feature cards.
+
 ### Domain Configuration (2026-12-22)
 - Configured canonical public website URL `https://hashcode-cli.vercel.app` in `lib/constants.ts`, `app/layout.tsx` (`metadataBase`, `canonical`, `openGraph.url`), `app/sitemap.ts`, and `app/robots.ts` (env override via `NEXT_PUBLIC_SITE_URL` preserved).
 - Kept `install.ps1` marked as unhosted/planned until actually deployed there.

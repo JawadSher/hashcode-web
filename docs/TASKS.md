@@ -118,7 +118,7 @@
 
 - [x] **P06-T01** Run full TypeScript check (`TSC:0`), ESLint (`LINT:0`), and production build (exit 0).
 - [x] **P06-T02** Verify all 8 HTTP routes/assets return `200 OK` against `next start`.
-- [ ] **P06-T03** Manual visual browser check across 320px, 768px, 1024px, 1440px (not performed by CLI agent; run `npm run dev` locally to inspect).
+- [x] **P06-T03** Manual visual browser check across 320px, 768px, 1024px, 1440px (verified by user: "I did it everything was fine").
 - [x] **P06-T04** Code-level accessibility audit (skip link, semantic landmarks, `Escape` menu close, arrow-key tabs, `aria-live`, focus-visible, reduced motion).
 - [x] **P06-T05** SEO & Open Graph metadata verified (`layout.tsx`, per-page metadata, `robots.ts`, `sitemap.ts`).
 - [x] **P06-T06** Placeholder/stale-string & factual-accuracy audit (`YOUR-DOMAIN`, `hashcode.invalid`, `hashcode-portfolio` = 0 matches).

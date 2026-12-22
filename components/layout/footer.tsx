@@ -10,13 +10,13 @@ export function Footer() {
       <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-12">
           <div className="md:col-span-6 flex flex-col gap-4">
-            <Link href="/" className="inline-flex w-fit" aria-label="HashCode home">
+            <Link href="/" className="inline-flex w-fit transition-opacity hover:opacity-90" aria-label="HashCode home">
               <Image
                 src="/brand/hashcode-logo.svg"
                 alt="HashCode"
-                width={128}
-                height={26}
-                className="h-6 w-auto"
+                width={216}
+                height={44}
+                className="h-10 sm:h-11 w-auto"
               />
             </Link>
             <p className="max-w-sm text-sm leading-relaxed text-ink-secondary">

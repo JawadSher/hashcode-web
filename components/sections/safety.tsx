@@ -1,5 +1,6 @@
 import { Lock, ShieldAlert, Check } from "lucide-react";
 import { SectionHeader } from "@/components/ui/section-header";
+import { TiltPanel } from "@/components/ui/tilt-panel";
 import { SAFETY_CONTROLS } from "@/lib/constants";
 
 export function SafetySection() {
@@ -34,7 +35,8 @@ export function SafetySection() {
 
           {/* Product-style inline permission prompt mock */}
           <div className="lg:col-span-6 lg:mt-8">
-            <div className="overflow-hidden rounded-xl border border-border-subtle bg-panel">
+            <TiltPanel maxTilt={4.5}>
+              <div className="overflow-hidden rounded-xl border border-border-subtle bg-panel/95 shadow-[0_24px_55px_-24px_rgba(0,0,0,0.85)]">
               <div className="flex items-center justify-between border-b border-border-subtle bg-surface px-4 py-2.5 font-mono text-xs text-ink-muted">
                 <span className="inline-flex items-center gap-1.5 text-warning">
                   <ShieldAlert className="h-3.5 w-3.5" aria-hidden="true" />
@@ -82,6 +84,7 @@ export function SafetySection() {
                 </div>
               </div>
             </div>
+            </TiltPanel>
           </div>
         </div>
       </div>
