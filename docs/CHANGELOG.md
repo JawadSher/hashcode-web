@@ -11,6 +11,11 @@ All notable changes to the HashCode product website repository are documented he
 - The pointer now adopts the HashCode accent color over interactive targets. Homepage nav links point to sections and update their active states as those sections enter the reading position; supporting routes retain route-based active states.
 - Verified with TypeScript, ESLint, and production build.
 
+### Hydration Mismatch Fix (2026-12-22)
+- Replaced the IntersectionObserver reveal that mutated server-rendered section classes before hydration with progressive CSS scroll-timeline animations.
+- Unsupported browsers keep sections visible, and reduced-motion users receive static content.
+- Verified with TypeScript, ESLint, and production build.
+
 ### Modern UI Motion Pass (2026-12-22)
 - Reworked the homepage hero into a responsive editorial split layout with a layered CSS 3D workflow illustration based on verified product behavior.
 - Added lightweight IntersectionObserver section reveals across routes, with no-JavaScript and reduced-motion fallbacks.

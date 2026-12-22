@@ -208,24 +208,26 @@ body {
   animation: caret-blink 1s steps(1, end) infinite;
 }
 
+@supports (animation-timeline: view()) and (animation-range: entry 0% entry 40%) {
+  main section:not(.hero-section) {
+    animation-name: reveal-rise;
+    animation-duration: auto;
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+    animation-fill-mode: both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 40%;
+  }
+}
+
 @keyframes reveal-rise {
   from {
     opacity: 0;
-    transform: translate3d(0, 24px, 0) scale(0.985);
+    transform: translate3d(0, 24px, 0);
   }
   to {
     opacity: 1;
-    transform: translate3d(0, 0, 0) scale(1);
+    transform: translate3d(0, 0, 0);
   }
-}
-
-html.motion-ready main section:not(.hero-section):not(.is-visible) {
-  opacity: 0;
-  transform: translate3d(0, 24px, 0) scale(0.985);
-}
-
-html.motion-ready main section.is-visible {
-  animation: reveal-rise 680ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .hero-section {
@@ -391,14 +393,11 @@ html.motion-ready main section.is-visible {
 
 /* Reduced motion — disable all non-essential animations */
 @media (prefers-reduced-motion: reduce) {
-  html.motion-ready main section:not(.hero-section):not(.is-visible) {
-    opacity: 1;
-    transform: none;
-  }
-
-  html.motion-ready main section.is-visible,
+  main section:not(.hero-section),
   .hero-visual {
     animation: none;
+    opacity: 1;
+    transform: none;
   }
 
   .custom-cursor {

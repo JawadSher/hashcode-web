@@ -5,8 +5,7 @@
 - **Next Recommended Action:** Review the pointer color, scroll-aware navigation, and workflow graph in a browser at mobile (320px), tablet (768px), desktop (1024px), and wide (1440px) widths, including a reduced-motion preference.
 
 ## 2. Files Added/Updated in Phases 05–06
-- `components/ui/reveal-on-scroll.tsx` (IntersectionObserver reveals for page sections, with route-change observation)
-- `components/ui/custom-cursor.tsx`, `app/globals.css` (precise custom pointer, restrained card motion, responsive animated workflow graph, reveal and reduced-motion styles)
+- `components/ui/custom-cursor.tsx`, `app/globals.css` (precise custom pointer, restrained card motion, responsive animated workflow graph, CSS scroll-timeline reveals and reduced-motion styles)
 - `components/sections/workflow-graph.tsx` (accessible desktop and mobile diagrams of verified HashCode routing)
 - `components/sections/hero.tsx` (responsive layered CSS 3D workflow illustration)
 - `components/layout/navbar.tsx` (`Escape` closes mobile drawer; desktop and mobile links track the viewed homepage section)

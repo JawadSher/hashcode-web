@@ -72,13 +72,13 @@
 
 ---
 
-### ADR-008 — Use progressive CSS and IntersectionObserver for visual motion
+### ADR-008 — Use progressive CSS scroll timelines for visual motion
 - **Date:** 2026-12-22
 - **Context:** The site needed scroll-triggered reveals, more dimensional hero content, and a cursor treatment while retaining its lightweight App Router setup.
-- **Decision:** Keep page content in Server Components and use one small client observer for section visibility. Build the hero illustration and hover depth with CSS; the initial cursor spotlight was limited to fine pointers.
+- **Decision:** Keep page content in Server Components and use native CSS scroll timelines for section visibility. Build the hero illustration and hover depth with CSS; the initial cursor spotlight was limited to fine pointers.
 - **Alternatives considered:** Adding a general-purpose animation package or a WebGL scene.
-- **Reasoning:** The requested motion is decorative and does not need a runtime animation framework; native CSS and IntersectionObserver reduce dependency and bundle costs.
-- **Consequences:** Sections remain visible without JavaScript and with reduced motion enabled. The new layout still needs a manual visual pass at supported widths.
+- **Reasoning:** The requested motion is decorative and does not need a runtime animation framework; native CSS avoids client-side DOM mutation and extra JavaScript.
+- **Consequences:** Browsers with scroll-timeline support animate sections; other browsers show them normally. Reduced motion disables the reveals.
 
 ---
 
@@ -99,4 +99,14 @@
 - **Alternatives considered:** Changing active state only after clicking a nav item or using a broad intersection observer state that can select multiple tall sections at once.
 - **Reasoning:** A single animation-frame-coalesced scroll listener provides one deterministic active section and preserves normal route navigation elsewhere.
 - **Consequences:** Home, Features, How It Works, Safety, Modes, and Install can reflect scroll position; Docs and GitHub retain their route/external behavior.
+
+---
+
+### ADR-011 — Keep scroll reveals out of the hydrated DOM tree
+- **Date:** 2026-12-22
+- **Context:** The IntersectionObserver reveal implementation added `is-visible` directly to server-rendered section nodes before React hydration completed, producing a browser hydration mismatch.
+- **Decision:** Remove the observer and use progressive CSS scroll-driven animations instead of mutating rendered section attributes.
+- **Alternatives considered:** Delaying observer startup or suppressing the hydration warning.
+- **Reasoning:** A delay cannot guarantee that every section hydrates before it enters view, and warning suppression would leave server/client markup divergent.
+- **Consequences:** Supported browsers keep the scroll reveal without client JavaScript. Browsers without scroll timelines render all content normally, with no hydration mismatch.
 
