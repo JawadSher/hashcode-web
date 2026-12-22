@@ -4,6 +4,13 @@ All notable changes to the HashCode product website repository are documented he
 
 ## [Unreleased]
 
+### Modern UI Motion Pass (2026-12-22)
+- Reworked the homepage hero into a responsive editorial split layout with a layered CSS 3D workflow illustration based on verified product behavior.
+- Added lightweight IntersectionObserver section reveals across routes, with no-JavaScript and reduced-motion fallbacks.
+- Refined the ambient cursor spotlight with an expanding accent orbit over links and controls; disabled on touch and reduced-motion devices.
+- Added subtle perspective lift to hoverable feature/workflow cards without adding an animation dependency.
+- Verified TypeScript, ESLint, and production build. Browser review of this pass is pending.
+
 ### UI Polish & Interactive Enhancements (2026-12-22)
 - Marked `P06-T03` completed (verified by user).
 - Added site-wide subtle 2D hairline grid background (`app/globals.css`).

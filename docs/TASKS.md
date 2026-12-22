@@ -111,6 +111,7 @@
 - [x] **P05-T01** Add `aria-live="polite"` to terminal demo output and verify reduced-motion fallback.
 - [x] **P05-T02** Add WAI-ARIA keyboard arrow/Home/End navigation to `OperatingModesSection` tabs and `Escape` dismissal to mobile `Navbar`.
 - [x] **P05-T03** Add `app/robots.ts` and env-gated `app/sitemap.ts` (no placeholder domain emitted).
+- [x] **P05-T04** Modernize the hero with a layered CSS 3D workflow illustration, add intersection-based section reveals, and refine pointer feedback. Verified with TypeScript, ESLint, and production build; reduced-motion and touch fallbacks are included.
 
 ---
 

@@ -70,3 +70,13 @@
 - **Reasoning:** Preserves factual honesty, minimal JS bundle size, and cohesive visual styling under one token system.
 - **Consequences:** Zero broken dependencies; clear manual-download names provided to user.
 
+---
+
+### ADR-008 — Use progressive CSS and IntersectionObserver for visual motion
+- **Date:** 2026-12-22
+- **Context:** The site needed scroll-triggered reveals, more dimensional hero content, and a cursor treatment while retaining its lightweight App Router setup.
+- **Decision:** Keep page content in Server Components and use one small client observer for section visibility. Build the hero illustration and hover depth with CSS; expand the existing cursor spotlight only for fine pointers.
+- **Alternatives considered:** Adding a general-purpose animation package or a WebGL scene.
+- **Reasoning:** The requested motion is decorative and does not need a runtime animation framework; native CSS and IntersectionObserver reduce dependency and bundle costs.
+- **Consequences:** Sections remain visible without JavaScript and with reduced motion enabled. The new layout still needs a manual visual pass at supported widths.
+
