@@ -1,5 +1,5 @@
 {
-  "name": "hashcode-portfolio",
+  "name": "hashcode-web",
   "version": "0.1.0",
   "private": true,
   "scripts": {
@@ -9,7 +9,7 @@
     "lint": "eslint"
   },
   "dependencies": {
-    "@21st-dev/cli": "^1.19.12",
+    "lucide-react": "^1.95.0",
     "next": "16.5.3",
     "react": "19.3.1",
     "react-dom": "19.3.1"
