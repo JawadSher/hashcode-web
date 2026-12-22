@@ -8,6 +8,7 @@ export const SITE = {
   packageName: "hashcode-cli",
   license: "MIT",
   copyrightYear: 2026,
+  siteUrl: "https://hashcode-cli.vercel.app",
   githubUrl: "https://github.com/JawadSher/HashCode",
   issuesUrl: "https://github.com/JawadSher/HashCode/issues",
   tagline: "Your AI Software Engineer. Right in Your Terminal.",

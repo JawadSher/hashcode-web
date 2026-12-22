@@ -19,6 +19,7 @@
 - Placeholder / stale-name grep — PASS (`0` matches for `YOUR-DOMAIN`, `hashcode.invalid`, `hashcode-portfolio`)
 
 ## 4. Before Launch
-- Set `NEXT_PUBLIC_SITE_URL` in production environment so `sitemap.xml` emits canonical URLs.
+- Public website domain configured: `https://hashcode-cli.vercel.app` (`NEXT_PUBLIC_SITE_URL` optional override).
 - Confirm public visibility of `https://github.com/JawadSher/HashCode`.
+- Note: `installer/install.ps1` is NOT automatically hosted at the website domain yet — keep the installation status honest until deployed and verified.
 - Perform manual visual inspection across breakpoints (`P06-T03`).

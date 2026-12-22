@@ -18,13 +18,18 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE.siteUrl),
   title: {
     default: `${SITE.name} — Terminal-First AI Software Engineer`,
     template: `%s · ${SITE.name}`,
   },
   description: SITE.description,
+  alternates: {
+    canonical: "/",
+  },
   openGraph: {
     type: "website",
+    url: SITE.siteUrl,
     title: `${SITE.name} — Terminal-First AI Software Engineer`,
     description: SITE.description,
     siteName: SITE.name,

@@ -4,6 +4,10 @@ All notable changes to the HashCode product website repository are documented he
 
 ## [Unreleased]
 
+### Domain Configuration (2026-12-22)
+- Configured canonical public website URL `https://hashcode-cli.vercel.app` in `lib/constants.ts`, `app/layout.tsx` (`metadataBase`, `canonical`, `openGraph.url`), `app/sitemap.ts`, and `app/robots.ts` (env override via `NEXT_PUBLIC_SITE_URL` preserved).
+- Kept `install.ps1` marked as unhosted/planned until actually deployed there.
+
 ### Phases 05–06 — Polish & QA Verification (2026-12-22)
 - Added `Escape` key handler to close mobile navigation menu (`components/layout/navbar.tsx`).
 - Added WAI-ARIA arrow / `Home` / `End` keyboard navigation and roving `tabIndex` to `OperatingModesSection` tabs (`components/sections/operating-modes.tsx`).
