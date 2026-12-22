@@ -2,6 +2,7 @@ export interface NavItem {
   label: string;
   href: string;
   external?: boolean;
+  sectionId?: string;
 }
 
 export interface FeatureItem {

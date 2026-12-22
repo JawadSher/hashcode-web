@@ -16,8 +16,8 @@
   --status-success: #3fb950;
   --status-warning: #d29922;
   --status-error: #f85149;
-  --cursor-x: -999px;
-  --cursor-y: -999px;
+  --pointer-x: -100px;
+  --pointer-y: -100px;
 }
 
 @theme inline {
@@ -79,45 +79,68 @@ body {
   background-position: -1px -1px;
 }
 
-/* Ambient cursor spotlight glow illuminating the 2D grid */
-.cursor-spotlight {
-  background:
-    radial-gradient(
-      460px circle at var(--cursor-x) var(--cursor-y),
-      rgba(86, 139, 255, 0.11),
-      rgba(86, 139, 255, 0.03) 38%,
-      transparent 70%
-    );
-}
-
-.cursor-orbit {
+.custom-cursor {
   position: fixed;
-  z-index: 50;
+  z-index: 100;
   pointer-events: none;
-  left: var(--cursor-x);
-  top: var(--cursor-y);
-  width: 28px;
-  height: 28px;
-  border: 1px solid rgba(116, 161, 255, 0.62);
-  border-radius: 999px;
-  box-shadow: 0 0 22px rgba(86, 139, 255, 0.2), inset 0 0 12px rgba(86, 139, 255, 0.08);
-  transform: translate(-50%, -50%);
-  transition: width 180ms ease, height 180ms ease, border-color 180ms ease;
+  left: var(--pointer-x);
+  top: var(--pointer-y);
+  width: 20px;
+  height: 27px;
+  opacity: 0;
+  transform-origin: 2px 2px;
+  transition: opacity 100ms ease, transform 150ms cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
-.cursor-orbit::after {
-  position: absolute;
-  inset: 11px;
-  border-radius: inherit;
-  background: var(--accent-hover);
-  box-shadow: 0 0 12px rgba(116, 161, 255, 0.8);
-  content: "";
+.custom-cursor svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
 }
 
-.cursor-engaged .cursor-orbit {
-  width: 42px;
-  height: 42px;
-  border-color: rgba(116, 161, 255, 0.9);
+.custom-cursor path {
+  fill: #f5f5f5;
+  stroke: #101012;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2;
+  transition: fill 150ms ease;
+}
+
+.custom-cursor.is-visible {
+  opacity: 1;
+}
+
+.custom-cursor.is-interactive {
+  transform: scale(1.06);
+}
+
+.custom-cursor.is-interactive path {
+  fill: var(--accent);
+}
+
+.custom-cursor.is-pressed {
+  transform: scale(0.9);
+}
+
+.custom-cursor.is-pressed path {
+  fill: var(--accent-hover);
+}
+
+.custom-cursor.is-text-entry {
+  opacity: 0;
+}
+
+@media (pointer: fine) {
+  html.custom-cursor-ready,
+  html.custom-cursor-ready * {
+    cursor: none !important;
+  }
+
+  html.custom-cursor-ready :is(input, textarea, select, [contenteditable="true"]) {
+    cursor: text !important;
+  }
 }
 
 ::selection {
@@ -252,17 +275,18 @@ html.motion-ready main section.is-visible {
 .card-lift {
   --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05), 0 2px 6px 1px rgba(0, 0, 0, 0.08), 0 0 0 1px rgba(0, 0, 0, 0.02);
   box-shadow: var(--shadow-sm);
+  transition:
+    background-color 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 300ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .card-lift:hover {
-  transform: translateY(-4px) translateX(-2px);
-  --shadow-md: 0 8px 30px -10px rgba(0, 0, 0, 0.4), 0 4px 14px -5px rgba(0, 0, 0, 0.3), 0 0 0 1px rgba(86, 139, 255, 0.15);
+  transform: translateY(-2px);
+  border-color: rgba(180, 180, 188, 0.28);
+  --shadow-md: 0 12px 24px -20px rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(255, 255, 255, 0.035);
   box-shadow: var(--shadow-md);
-}
-
-main section:not(.hero-section) article.card-lift:hover,
-main section:not(.hero-section) li:hover {
-  transform: perspective(900px) translateY(-4px) rotateX(1deg);
 }
 
 .card-lift:focus-visible {
@@ -271,7 +295,75 @@ main section:not(.hero-section) li:hover {
 }
 
 .card-lift:active {
-  transform: translateY(1px);
+  transform: translateY(0);
+}
+
+.workflow-graph-canvas {
+  background:
+    radial-gradient(ellipse at 48% 48%, rgba(86, 139, 255, 0.055), transparent 58%),
+    linear-gradient(145deg, rgba(255, 255, 255, 0.018), transparent 48%);
+}
+
+.workflow-graph-path,
+.workflow-graph-branch {
+  fill: none;
+  stroke: #4c5260;
+  stroke-width: 1.5;
+  stroke-dasharray: 5 7;
+  animation: workflow-trace 2.8s linear infinite;
+}
+
+.workflow-graph-branch {
+  stroke: #72727c;
+  stroke-dasharray: 3 6;
+  animation-duration: 4.2s;
+}
+
+.workflow-graph-node rect {
+  fill: rgba(18, 18, 20, 0.96);
+  stroke: #34343a;
+  stroke-width: 1;
+}
+
+.workflow-graph-node-active rect {
+  fill: rgba(24, 24, 27, 0.98);
+  stroke: rgba(86, 139, 255, 0.55);
+}
+
+.workflow-graph-node-branch rect {
+  fill: rgba(18, 18, 20, 0.92);
+  stroke: #45454d;
+  stroke-dasharray: 4 4;
+}
+
+.workflow-graph-index,
+.workflow-graph-label {
+  fill: #85858e;
+  font-family: var(--font-jetbrains-mono), ui-monospace, monospace;
+  font-size: 9px;
+  letter-spacing: 1px;
+}
+
+.workflow-graph-title {
+  fill: #f5f5f5;
+  font-family: var(--font-geist-sans), ui-sans-serif, sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.workflow-graph-branch-title {
+  fill: #b4b4bc;
+  font-family: var(--font-geist-sans), ui-sans-serif, sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.workflow-graph-pulse {
+  fill: #8da4d8;
+}
+
+@keyframes workflow-trace {
+  to { stroke-dashoffset: -24; }
 }
 
 /* Glass card — semi-transparent with blur */
@@ -309,7 +401,17 @@ main section:not(.hero-section) li:hover {
     animation: none;
   }
 
-  .cursor-orbit {
+  .custom-cursor {
+    display: none;
+  }
+
+  .workflow-graph-path,
+  .workflow-graph-branch,
+  .workflow-graph-pulse {
+    animation: none;
+  }
+
+  .workflow-graph svg animateMotion {
     display: none;
   }
 
@@ -330,8 +432,7 @@ main section:not(.hero-section) li:hover {
     transform: none;
   }
 
-  main section:not(.hero-section) article.card-lift:hover,
-  main section:not(.hero-section) li:hover {
+  .card-lift:hover {
     transform: none;
   }
 }

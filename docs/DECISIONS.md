@@ -75,8 +75,28 @@
 ### ADR-008 — Use progressive CSS and IntersectionObserver for visual motion
 - **Date:** 2026-12-22
 - **Context:** The site needed scroll-triggered reveals, more dimensional hero content, and a cursor treatment while retaining its lightweight App Router setup.
-- **Decision:** Keep page content in Server Components and use one small client observer for section visibility. Build the hero illustration and hover depth with CSS; expand the existing cursor spotlight only for fine pointers.
+- **Decision:** Keep page content in Server Components and use one small client observer for section visibility. Build the hero illustration and hover depth with CSS; the initial cursor spotlight was limited to fine pointers.
 - **Alternatives considered:** Adding a general-purpose animation package or a WebGL scene.
 - **Reasoning:** The requested motion is decorative and does not need a runtime animation framework; native CSS and IntersectionObserver reduce dependency and bundle costs.
 - **Consequences:** Sections remain visible without JavaScript and with reduced motion enabled. The new layout still needs a manual visual pass at supported widths.
+
+---
+
+### ADR-009 — Replace cursor glow and generic hover lift with precise pointer and workflow detail
+- **Date:** 2026-12-22
+- **Context:** The initial cursor spotlight and card movement felt generic, and the site needed a stronger technical visual with no invented metrics.
+- **Decision:** Use an SVG pointer aligned to the actual pointer hotspot, reserve native cursors for touch, reduced-motion, and text-entry contexts, and remove the cursor glow and orbit. Color it with the site accent over interactive targets. Give cards a slower border and shadow response with only a 2px lift. Add a responsive SVG graph showing verified local intent routing, project inspection, runtime tool calling, permission review, and validation.
+- **Alternatives considered:** Keeping the blue cursor ring, scaling cards on hover, adding fabricated usage charts, or adding a charting dependency.
+- **Reasoning:** The pointer reads cleanly against the dark canvas, hover behavior stays restrained, and the graph creates visual interest from real architecture instead of unsupported numbers.
+- **Consequences:** Fine-pointer users get a custom arrow after the first pointer movement. Touch and reduced-motion users retain the browser cursor and static graph; no charting package is added.
+
+---
+
+### ADR-010 — Track homepage section navigation from the visible scroll position
+- **Date:** 2026-12-22
+- **Context:** Route-based active states did not update when visitors scrolled between linked homepage sections.
+- **Decision:** On the homepage, point primary product links to their matching section anchors and update the active nav item from section positions on scroll. On supporting routes, keep route-based active states and their existing destinations.
+- **Alternatives considered:** Changing active state only after clicking a nav item or using a broad intersection observer state that can select multiple tall sections at once.
+- **Reasoning:** A single animation-frame-coalesced scroll listener provides one deterministic active section and preserves normal route navigation elsewhere.
+- **Consequences:** Home, Features, How It Works, Safety, Modes, and Install can reflect scroll position; Docs and GitHub retain their route/external behavior.
 

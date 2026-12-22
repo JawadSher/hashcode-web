@@ -12,6 +12,57 @@ import { cn } from "@/lib/utils";
 export function Navbar() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const [activeLocation, setActiveLocation] = useState<{
+    pathname: string;
+    sectionId: string | null;
+  }>({ pathname: "/", sectionId: null });
+  const activeSection = activeLocation.pathname === pathname
+    ? activeLocation.sectionId
+    : null;
+
+  useEffect(() => {
+    if (pathname !== "/") {
+      return;
+    }
+
+    const sections = PRIMARY_NAV.flatMap((item) => {
+      if (!item.sectionId) return [];
+      const section = document.getElementById(item.sectionId);
+      return section ? [{ id: item.sectionId, element: section }] : [];
+    });
+    let frameId: number | null = null;
+
+    const updateActiveSection = () => {
+      if (frameId !== null) return;
+      frameId = window.requestAnimationFrame(() => {
+        frameId = null;
+        const activationLine = Math.min(window.innerHeight * 0.42, 280);
+        let currentSection: string | null = null;
+
+        for (const section of sections) {
+          if (section.element.getBoundingClientRect().top <= activationLine) {
+            currentSection = section.id;
+          }
+        }
+
+        setActiveLocation((previous) =>
+          previous.pathname === pathname && previous.sectionId === currentSection
+            ? previous
+            : { pathname, sectionId: currentSection }
+        );
+      });
+    };
+
+    updateActiveSection();
+    window.addEventListener("scroll", updateActiveSection, { passive: true });
+    window.addEventListener("resize", updateActiveSection);
+
+    return () => {
+      window.removeEventListener("scroll", updateActiveSection);
+      window.removeEventListener("resize", updateActiveSection);
+      if (frameId !== null) window.cancelAnimationFrame(frameId);
+    };
+  }, [pathname]);
 
   useEffect(() => {
     if (!open) return;
@@ -46,10 +97,17 @@ export function Navbar() {
 
           <nav
             aria-label="Primary navigation"
-            className="hidden md:flex items-center gap-1 rounded-full border border-border-subtle/80 bg-surface/80 p-1"
+            className="hidden lg:flex items-center gap-1 rounded-full border border-border-subtle/80 bg-surface/80 p-1"
           >
             {PRIMARY_NAV.map((item) => {
-              const active = !item.external && pathname === item.href;
+              const active = !item.external && (pathname === "/"
+                ? item.href === "/"
+                  ? activeSection === null
+                  : item.sectionId === activeSection
+                : pathname === item.href);
+              const href = pathname === "/" && item.sectionId
+                ? `/#${item.sectionId}`
+                : item.href;
               if (item.external) {
                 return (
                   <a
@@ -67,7 +125,13 @@ export function Navbar() {
               return (
                 <Link
                   key={item.href}
-                  href={item.href}
+                  href={href}
+                  aria-current={active ? (pathname === "/" && item.sectionId ? "location" : "page") : undefined}
+                  onClick={() => {
+                    if (item.sectionId) {
+                      setActiveLocation({ pathname, sectionId: item.sectionId });
+                    }
+                  }}
                   className={cn(
                     "inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-sm transition-all duration-150",
                     active
@@ -87,7 +151,7 @@ export function Navbar() {
             })}
           </nav>
 
-          <div className="hidden md:flex items-center gap-2">
+          <div className="hidden lg:flex items-center gap-2">
             <ButtonLink href="/getting-started" size="sm" className="rounded-full px-4">
               Get Started
             </ButtonLink>
@@ -99,7 +163,7 @@ export function Navbar() {
             aria-expanded={open}
             aria-controls="mobile-nav"
             aria-label={open ? "Close navigation menu" : "Open navigation menu"}
-            className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-border-subtle bg-panel text-ink transition-colors hover:border-border-strong md:hidden cursor-pointer"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-border-subtle bg-panel text-ink transition-colors hover:border-border-strong lg:hidden cursor-pointer"
           >
             {open ? (
               <X className="h-4 w-4" aria-hidden="true" />
@@ -113,11 +177,18 @@ export function Navbar() {
           <nav
             id="mobile-nav"
             aria-label="Mobile navigation"
-            className="border-t border-border-subtle bg-surface/95 px-4 py-4 rounded-b-2xl md:hidden"
+            className="border-t border-border-subtle bg-surface/95 px-4 py-4 rounded-b-2xl lg:hidden"
           >
             <div className="flex flex-col gap-1">
               {PRIMARY_NAV.map((item) => {
-                const active = !item.external && pathname === item.href;
+                const active = !item.external && (pathname === "/"
+                  ? item.href === "/"
+                    ? activeSection === null
+                    : item.sectionId === activeSection
+                  : pathname === item.href);
+                const href = pathname === "/" && item.sectionId
+                  ? `/#${item.sectionId}`
+                  : item.href;
                 if (item.external) {
                   return (
                     <a
@@ -136,7 +207,8 @@ export function Navbar() {
                 return (
                   <Link
                     key={item.href}
-                    href={item.href}
+                    href={href}
+                    aria-current={active ? (pathname === "/" && item.sectionId ? "location" : "page") : undefined}
                     onClick={() => setOpen(false)}
                     className={cn(
                       "flex items-center gap-2 rounded-lg px-3 py-2.5 text-sm transition-colors",

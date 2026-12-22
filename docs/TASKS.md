@@ -112,6 +112,8 @@
 - [x] **P05-T02** Add WAI-ARIA keyboard arrow/Home/End navigation to `OperatingModesSection` tabs and `Escape` dismissal to mobile `Navbar`.
 - [x] **P05-T03** Add `app/robots.ts` and env-gated `app/sitemap.ts` (no placeholder domain emitted).
 - [x] **P05-T04** Modernize the hero with a layered CSS 3D workflow illustration, add intersection-based section reveals, and refine pointer feedback. Verified with TypeScript, ESLint, and production build; reduced-motion and touch fallbacks are included.
+- [x] **P05-T05** Replace cursor spotlight with a precise custom pointer, soften card hover treatment, and add a responsive animated workflow graph. TypeScript, ESLint, and production build pass; reduced-motion and text-entry fallbacks are included.
+- [x] **P05-T06** Color the custom pointer with the site accent on interactive targets and add scroll-aware active states for homepage section links. TypeScript, ESLint, and production build pass.
 
 ---
 

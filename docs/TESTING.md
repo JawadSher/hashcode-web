@@ -1,13 +1,13 @@
 # HashCode Website — Testing & Verification Log
 
-## Latest Run (2026-12-22 — Visual Motion Pass)
+## Latest Run (2026-12-22 — Cursor, Workflow Graph, and Scroll Navigation Pass)
 
 | Check | Command / Tool | Status | Result |
 |---|---|---|---|
 | TypeScript check | `npx.cmd tsc --noEmit` | **PASS** | Exit code `0` |
 | ESLint | `npm.cmd run lint` | **PASS** | Exit code `0` |
 | Production build | `npm.cmd run build` | **PASS** | Exit code `0` — 12 static routes prerendered |
-| Manual visual viewport check | Browser at 320 / 768 / 1024 / 1440px | **Pending** | New hero and reveal changes still need a browser pass |
+| Manual visual viewport check | Browser at 320 / 768 / 1024 / 1440px | **Pending** | Accent pointer, scroll-active navigation, and workflow graph still need a browser pass |
 
 ## Previous Run (2026-12-22 — Phases 05–06 QA Pass)
 

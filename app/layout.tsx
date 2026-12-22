@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Geist, JetBrains_Mono } from "next/font/google";
 import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
-import { CursorSpotlight } from "@/components/ui/cursor-spotlight";
+import { CustomCursor } from "@/components/ui/custom-cursor";
 import { RevealOnScroll } from "@/components/ui/reveal-on-scroll";
 import { SITE } from "@/lib/constants";
 import "./globals.css";
@@ -53,7 +53,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <meta name="apple-mobile-web-app-title" content="HashCode" />
       </head>
       <body className="min-h-full flex flex-col bg-canvas text-ink">
-        <CursorSpotlight />
+        <CustomCursor />
         <RevealOnScroll />
         <a
           href="#main-content"

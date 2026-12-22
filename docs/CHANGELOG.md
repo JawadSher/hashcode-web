@@ -4,6 +4,13 @@ All notable changes to the HashCode product website repository are documented he
 
 ## [Unreleased]
 
+### Cursor and Workflow Graph Refinement (2026-12-22)
+- Removed the blue cursor spotlight and orbit; added a monochrome SVG pointer aligned at the cursor hotspot, with native cursor fallback for touch, reduced motion, and text entry.
+- Replaced abrupt card transforms with a slower border and shadow response and a restrained 2px lift.
+- Added an accessible responsive workflow graph that depicts the local conversation branch and verified project request path, with subtle animated traces and reduced-motion support.
+- The pointer now adopts the HashCode accent color over interactive targets. Homepage nav links point to sections and update their active states as those sections enter the reading position; supporting routes retain route-based active states.
+- Verified with TypeScript, ESLint, and production build.
+
 ### Modern UI Motion Pass (2026-12-22)
 - Reworked the homepage hero into a responsive editorial split layout with a layered CSS 3D workflow illustration based on verified product behavior.
 - Added lightweight IntersectionObserver section reveals across routes, with no-JavaScript and reduced-motion fallbacks.

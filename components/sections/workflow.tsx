@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { SectionHeader } from "@/components/ui/section-header";
 import { WORKFLOW_STEPS } from "@/lib/constants";
+import { WorkflowGraph } from "@/components/sections/workflow-graph";
 
 export function WorkflowSection() {
   return (
@@ -25,7 +26,9 @@ export function WorkflowSection() {
           </Link>
         </div>
 
-        <ol className="mt-12 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+        <WorkflowGraph />
+
+        <ol className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
           {WORKFLOW_STEPS.map((item) => (
             <li
               key={item.step}
