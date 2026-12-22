@@ -9,7 +9,7 @@ export function Hero() {
     <section className="relative overflow-hidden pt-16 pb-12 sm:pt-24 sm:pb-16">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-[420px] bg-[radial-gradient(ellipse_60%_50%_at_50%_-10%,rgba(86,139,255,0.12),transparent_70%)]"
+        className="pointer-events-none absolute inset-x-0 top-0 h-[420px] bg-gradient-to-br from-[bg-panel] via-[bg-surface] to-[bg-panel] bg-[radial-gradient(ellipse_60%_50%_at_50%_-10%,rgba(86,139,255,0.08),transparent_70%)]"
       />
       <div className="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="mx-auto flex max-w-3xl flex-col items-center text-center">

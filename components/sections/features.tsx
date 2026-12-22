@@ -42,13 +42,13 @@ export function FeaturesSection() {
             return (
               <article
                 key={feature.id}
-                className="card-lift flex flex-col gap-3 rounded-lg border border-border-subtle bg-surface/95 p-5"
+                className="card-lift flex flex-col gap-3 rounded-xl border border-border-subtle bg-surface p-6"
               >
                 <div className="flex items-center justify-between gap-2">
-                  <div className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-border-subtle bg-panel text-accent">
+                  <div className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-border-subtle bg-panel text-accent">
                     <Icon className="h-4 w-4" aria-hidden="true" />
                   </div>
-                  <span className="font-mono text-[10px] uppercase tracking-[0.08em] text-ink-muted">
+                  <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-ink-muted">
                     {feature.tag}
                   </span>
                 </div>

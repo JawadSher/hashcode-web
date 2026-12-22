@@ -155,35 +155,120 @@ body {
   animation: caret-blink 1s steps(1, end) infinite;
 }
 
-/* Tactile card hover lift */
+/* ==========================================================================
+   Advanced Card & Component Styles — Modern UI Design System
+   ========================================================================== */
+
+/* Base card foundation using CSS custom properties from :root */
+.card-base {
+  background-color: var(--bg-panel);
+  border-color: var(--border-subtle);
+  border-radius: 12px;
+  backdrop-filter: blur(12px);
+  -webkit-tap-highlight-color: transparent;
+  transition-property: background-color, border-color, transform, box-shadow;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  transition-duration: 220ms;
+}
+
+/* Lift card — elevated with shadow layering */
 .card-lift {
-  transition:
-    transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
-    border-color 220ms ease,
-    background-color 220ms ease,
-    box-shadow 220ms ease;
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05), 0 2px 6px 1px rgba(0, 0, 0, 0.08), 0 0 0 1px rgba(0, 0, 0, 0.02);
+  box-shadow: var(--shadow-sm);
 }
 
 .card-lift:hover {
-  transform: translateY(-3px);
-  border-color: rgba(86, 139, 255, 0.38);
-  box-shadow: 0 14px 30px -18px rgba(86, 139, 255, 0.25);
+  transform: translateY(-4px) translateX(-2px);
+  --shadow-md: 0 8px 30px -10px rgba(0, 0, 0, 0.4), 0 4px 14px -5px rgba(0, 0, 0, 0.3), 0 0 0 1px rgba(86, 139, 255, 0.15);
+  box-shadow: var(--shadow-md);
 }
 
+.card-lift:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.card-lift:active {
+  transform: translateY(1px);
+}
+
+/* Glass card — semi-transparent with blur */
+.card-glass {
+  background-color: rgba(18, 18, 20, 0.7);
+  backdrop-filter: blur(20px) saturate(180%);
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+.card-glass:hover {
+  background-color: rgba(18, 18, 20, 0.85);
+}
+
+/* Press card — sunk effect on active */
+.card-press {
+  transition-property: transform, box-shadow;
+  transition-timing-function: ease;
+  transition-duration: 120ms;
+}
+
+.card-press:active {
+  transform: translateY(2px) scale(0.98);
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.3) inset;
+}
+
+/* Reduced motion — disable all non-essential animations */
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
+  .card-lift,
+  .card-glass,
+  .card-press {
+    transition: none;
   }
 
-  .cursor-spotlight {
-    display: none;
+  .card-lift:hover,
+  .card-lift:focus-visible {
+    transform: none;
+    --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05), 0 2px 6px 1px rgba(0, 0, 0, 0.08), 0 0 0 1px rgba(0, 0, 0, 0.02);
+    box-shadow: var(--shadow-sm);
   }
 
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+  .card-press:active {
+    transform: none;
   }
+}
+
+/* ==========================================================================
+   Scrollbar & Surface Refinements
+   ========================================================================== */
+
+/* Enhanced dark scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-canvas);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: var(--border-subtle);
+  border-radius: 9999px;
+  border: 2px solid var(--bg-canvas);
+  transition: background-color 150ms ease;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--accent);
+}
+
+/* ==========================================================================
+   Subtle ambient grid (already present, refined)
+   ========================================================================== */
+
+.background-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.028) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.028) 1px, transparent 1px);
+  background-size: 32px 32px;
+  background-position: -1px -1px;
 }

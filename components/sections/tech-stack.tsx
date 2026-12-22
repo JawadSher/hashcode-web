@@ -22,7 +22,7 @@ export function TechStackSection() {
               href={tech.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="group flex flex-col gap-2 rounded-lg border border-border-subtle bg-surface p-5 transition-colors hover:border-border-strong hover:bg-panel"
+              className="group flex flex-col gap-2 card-lift rounded-xl border border-border-subtle bg-surface p-5 transition-colors hover:border-border-strong hover:bg-panel hover:shadow-lg"
             >
               <div className="flex items-center justify-between gap-2">
                 <h3 className="font-mono text-sm font-semibold text-ink">

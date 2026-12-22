@@ -37,7 +37,7 @@ export function InstallationSection() {
 
         <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-12">
           {/* Verified Source Setup */}
-          <div className="lg:col-span-7 overflow-hidden rounded-xl border border-border-subtle bg-panel">
+          <div className="lg:col-span-7 overflow-hidden card-glass rounded-xl border border-border-subtle bg-panel">
             <div className="flex items-center justify-between gap-3 border-b border-border-subtle bg-surface px-4 py-2.5">
               <div className="flex items-center gap-2">
                 <Badge tone="success">Available now</Badge>

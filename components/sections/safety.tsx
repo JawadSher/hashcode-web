@@ -22,7 +22,7 @@ export function SafetySection() {
               {SAFETY_CONTROLS.map((control) => (
                 <div
                   key={control.title}
-                  className="flex flex-col gap-1.5 rounded-lg border border-border-subtle bg-surface p-4"
+                  className="card-lift flex flex-col gap-1.5 rounded-xl border border-border-subtle bg-surface p-5"
                 >
                   <h3 className="text-sm font-medium text-ink">{control.title}</h3>
                   <p className="text-xs leading-relaxed text-ink-secondary">

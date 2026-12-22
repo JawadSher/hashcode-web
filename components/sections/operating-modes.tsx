@@ -85,7 +85,7 @@ export function OperatingModesSection() {
           role="tabpanel"
           id={`panel-${activeMode.id}`}
           aria-labelledby={`tab-${activeMode.id}`}
-          className="mt-6 rounded-xl border border-border-subtle bg-surface p-6 sm:p-8"
+          className="mt-6 card-base"
         >
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
             <div className="lg:col-span-7 flex flex-col gap-4">

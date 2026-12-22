@@ -31,7 +31,7 @@ export function OpenSourceSection() {
           </div>
 
           <div className="lg:col-span-5 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-1">
-            <div className="flex items-start gap-3 rounded-lg border border-border-subtle bg-panel p-4">
+            <div className="card-lift flex items-start gap-3 rounded-xl border border-border-subtle bg-panel p-4">
               <Scale className="h-4 w-4 text-accent mt-0.5 shrink-0" aria-hidden="true" />
               <div>
                 <h3 className="text-sm font-medium text-ink">MIT License</h3>
@@ -40,7 +40,7 @@ export function OpenSourceSection() {
                 </p>
               </div>
             </div>
-            <div className="flex items-start gap-3 rounded-lg border border-border-subtle bg-panel p-4">
+            <div className="card-lift flex items-start gap-3 rounded-xl border border-border-subtle bg-panel p-4">
               <BookOpen className="h-4 w-4 text-accent mt-0.5 shrink-0" aria-hidden="true" />
               <div>
                 <h3 className="text-sm font-medium text-ink">Architecture Docs</h3>

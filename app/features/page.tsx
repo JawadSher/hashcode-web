@@ -54,7 +54,7 @@ export default function FeaturesPage() {
             return (
               <article
                 key={feature.id}
-                className="flex flex-col gap-3 rounded-xl border border-border-subtle bg-surface p-6"
+                className="card-lift flex flex-col gap-3 rounded-xl border border-border-subtle bg-surface p-6"
               >
                 <div className="flex items-center justify-between">
                   <div className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-border-subtle bg-panel text-accent">
